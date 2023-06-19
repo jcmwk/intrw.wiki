@@ -23,3 +23,5 @@ Added | 4 | Сущность отслеживается контекстом, н
 - Добавленные сущности вставляются в базу данных, а затем становятся неизменными при возврате `SaveChanges`.
 - Измененные сущности обновляются в базе данных, а затем становятся неизменными при возврате `SaveChanges`.
 - Удаленные сущности удаляются из базы данных и затем отсоединяются из контекста.
+
+Подробнее: [Change Tracking](https://learn.microsoft.com/en-us/ef/core/change-tracking/), [Accessing Tracked Entities](https://learn.microsoft.com/en-us/ef/core/change-tracking/entity-entries?source=recommendations).
