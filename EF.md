@@ -28,23 +28,41 @@ Added | 4 | Сущность отслеживается контекстом, н
 Подробнее: [Change Tracking](https://learn.microsoft.com/en-us/ef/core/change-tracking/), [Accessing Tracked Entities](https://learn.microsoft.com/en-us/ef/core/change-tracking/entity-entries?source=recommendations).
 
 # Отношения между сущностями
-## Настройка внешних ключей по умолчанию
+<details><summary>Настройка внешних ключей по умолчанию</summary>
+
 Внешний ключ - это столбец, указывающий на первичный ключ другой сущности.
 Для добавления внешних ключей используются:
 - навигационное свойство-ссылка (представляет `one`)
 - навигационное свойство-коллекция (представляет `many`)
-- свойство-внешний ключ
+- свойство-внешний ключ (не нужен, если `M:M`)
+</details>
 
-## Кастомная настройка внешних ключей
+<details><summary>Кастомная настройка внешних ключей</summary>
+
 - Атрибуты данных
     - `ForeignKey("fk_name")`, ставится перед свойством-внешним ключом
 - Fluent API
     - `HasOne()/WithOne()`
     - `HasMany()/WithMany()`
     - `HasForeignKey()`
+    ```csharp
+    modelBuilder.Entity<User>
+	.HasOne(u => u.Company)
+	.WithMany(c => c.Users)
+	.HasForeignKey(u => u.CompanyInfoKey);
+    ```
+</details>
 
-## Альтернативные ключи
-Альтернативные ключи представляют свойства, которые также, как и первичный ключ, должны иметь уникальное значение, но в то же время они не являются первичными ключами.
+<details><summary>Установка внешнего ключа произвольного свйоства</summary>
+Альтернативные ключи представляют свойства, которые также, как и первичный ключ, должны иметь уникальное значение, но в то же время они не являются первичными ключами.<br><br>
+Добавить можно только через Fluent API:
 
-Добавить можно только через Fluent API
-- `HasPrincipalKey()`
+* `HasPrincipalKey()`
+```csharp
+modelBuilder.Entity<User>()
+	.HasOne(u => u.Company)
+	.WithMany(c => c.Users)
+	.HasForeignKey(u => u.CompanyName)
+	.HasPrincipalKey(c => c.Name);
+```
+</details>
