@@ -27,6 +27,47 @@ Added | 4 | Сущность отслеживается контекстом, н
 
 Подробнее: [Change Tracking](https://learn.microsoft.com/en-us/ef/core/change-tracking/), [Accessing Tracked Entities](https://learn.microsoft.com/en-us/ef/core/change-tracking/entity-entries?source=recommendations).
 
+# Создание моделей
+<details><summary>Переименование сущностей</summary>
+
+По умолчанию сущности называются по названию свойства `DbSet`, или по названию модели (если добавляется, например, через Fluent API).<br>
+Переименование сущности вручную:
+- Аннотации данных
+    - `[Table("table_name")]`, перед моделью
+- Fluent API
+    - `ToTable("table_name")`
+    ```csharp
+    modelBuilder.Entity<User>()
+        .ToTable("TABLE_USERS");
+    ```
+</details>
+
+<details><summary>Добавление схемы в таблицу</summary>
+
+Схема - что-то типо `namespace` для таблиц.<br>
+Схемы добавляются только через Fluent API.
+- Fluent API
+    - `ToTable("table_name", schema: "schema_name")`
+    ```csharp
+    modelBuilder.Entity<User>()
+        .ToTable("TABLE_USERS", schema: "user_store");
+    ```
+</details>
+
+<details><summary>Переименование столбцов</summary>
+
+Переименование столбцов:
+- Аннотации данных
+    - `[Column("column_name")]`, перед свойством
+- Fluent API
+    - `HasColumnName("column_name")`
+    ```csharp
+    modelBuilder.Entity<User>()
+        .Property(u => u.Age)
+        .HasColumnName("USER_AGE");
+    ```
+</details>
+
 # Отношения между сущностями
 <details><summary>Настройка внешних ключей по умолчанию</summary>
 
@@ -53,7 +94,7 @@ Added | 4 | Сущность отслеживается контекстом, н
     ```
 </details>
 
-<details><summary>Установка внешнего ключа произвольного свйоства</summary>
+<details><summary>Установка внешнего ключа произвольного свойства</summary>
 Альтернативные ключи представляют свойства, которые также, как и первичный ключ, должны иметь уникальное значение, но в то же время они не являются первичными ключами.<br><br>
 Добавить можно только через Fluent API:
 
