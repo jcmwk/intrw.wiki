@@ -28,6 +28,8 @@ Added | 4 | Сущность отслеживается контекстом, н
 Подробнее: [Change Tracking](https://learn.microsoft.com/en-us/ef/core/change-tracking/), [Accessing Tracked Entities](https://learn.microsoft.com/en-us/ef/core/change-tracking/entity-entries?source=recommendations).
 
 # Создание моделей
+###### Переименования
+
 <details><summary>Переименование сущностей</summary>
 
 По умолчанию сущности называются по названию свойства `DbSet`, или по названию модели (если добавляется, например, через Fluent API).<br>
