@@ -68,6 +68,51 @@ Added | 4 | Сущность отслеживается контекстом, н
     ```
 </details>
 
+###### Первичные ключи
+<details><summary>Настройка первичных ключей</summary>
+
+По умолчанию, первичные ключи - это автосвойства с  типом `int`/`GUID` и  именем `Id`/`<modelName>Id`<br><br>
+Кастомная настройка внешних ключей:
+- Аннотации данных
+    - `[Key]` - перед свойством-ключом
+- Fluent API
+    - `HasKey(x => ...)` - настраивает первичные ключи, составные ключи (создается анонимный тип)
+</details>
+
+<details><summary>Настройка имени ключа</summary>
+
+Только Fluent API
+- Fluent API
+    - `HasKey(x => ...).HasName("name")`
+    ```csharp
+    modelBuilder.Entity<User>()
+        .HasKey(u => u.Indent)
+        .HasName("USER_PRIMARY_KEY");
+    ```
+</details>
+
+<details><summary>Настройка составных ключей</summary>
+
+Только Fluent API
+- Fluent API
+    - `HasKey(x => ...)` - для создания составного ключа создается анонимный тип
+    ```csharp
+    modelBuilder.Entity<User>()
+        .HasKey(u => new {u.PassportSeria, u.PassportNumber});
+    ```
+</details>
+
+<details><summary>Настройка альтернативных ключей</summary>
+
+Только Fluent API
+- Fluent API
+    - `HasAlternateKey(x => ...)`
+    ```csharp
+    modelBuilder.Entity<User>()
+        .HasAlternateKey(u => u.Passport);
+    ```
+</details>
+
 # Отношения между сущностями
 <details><summary>Настройка внешних ключей по умолчанию</summary>
 
