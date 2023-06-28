@@ -70,6 +70,73 @@ Added | 4 | Сущность отслеживается контекстом, н
     ```
 </details>
 
+###### Обязательные и необязательные свойства
+
+<details><summary>Обязательные свойства</summary>
+
+- Свойство является обязательным, если оно не допускает значение `null`. Если не присвоить обязательным свойствам значение, выйдет ошибка (если на уровне model validation) или исключение (если на уровне базы данных)
+- По умолчанию, свойство является необязательным, если оно допускает значение `null`
+<br><br>
+Кастомная настройка обязательности свойств:
+- Аннотации данных
+    - `[Required]` - перед свойством
+- Fluent API
+    - `IsRequired()`
+    ```csharp
+    modelBuilder.Entity<User>()
+        .Property(u => u.Name)
+        .IsRequired();
+    ```
+</details>
+
+###### Значения по умолчанию на уровне БД
+<details><summary>Значения по умолчанию</summary>
+
+Для свойств, которые не представляют ключи и для которых не устанавливается значения, используются значения по умолчанию. Например, для свойств типа `int` это значение `0`.
+<br><br>
+Кастомная настройка значений по умолчанию (только Fluent API):
+- Fluent API
+    - `HasDefaultValue(value)` - устанавливает значение по умолчанию `value`
+    ```csharp
+    modelBuilder.Entity<User>()
+        .Property(u => u.Age)
+        .HasDefaultValue(18);
+    ```
+    - `HasDefaultValueSql("valueSql")` - устанавливает значение по умолчанию в формате SQL
+    ```csharp
+    modelBuilder.Entity<User>()
+        .Property(u => u.CreatedAd)
+        .HasDefaultValueSql("DATETIME('now')");
+    ```
+</details>
+
+<details><summary>Вычисляемые значения</summary>
+
+Настройка вычисляемых значений свойств (только Fluent API):
+- Fluent API
+    - `HasComputedColumnSql("compValueSql")` - устанавливает вычисляемое свойство в формате SQL, имеет доступ к столбцам сущности
+    ```csharp
+    modelBuilder.Entity<User>()
+        .Property(u => u.Name)
+        .HasComputedColumnSql("FirstName || " " || LastName");
+    ```
+</details>
+
+###### Ограничения на стороне БД
+<details><summary>Ограничения свойств на стороне БД</summary>
+
+- Аннотации данных
+    - `[MaxLength(int)]`
+- Fluent API
+    - `HasCheckConstraint("propName", "constraintSql")` - устанавливает на `propName` ограничение `constraintSql` в формате SQL.<br>
+        Опционально: `HasName("name")` - имя для ограничения
+        ```csharp
+        modelBuilder.Entity<User>()
+            .HasCheckConstraint("Age", "Age > 18 AND Age < 100);
+        ```
+    - `HasMaxLength(int)` - устанавливает для выбранного свойство ограничение в `int` символов
+</details>
+
 ###### Первичные ключи
 <details><summary>Настройка первичных ключей</summary>
 
