@@ -28,6 +28,80 @@ Added | 4 | Сущность отслеживается контекстом, н
 Подробнее: [Change Tracking](https://learn.microsoft.com/en-us/ef/core/change-tracking/), [Accessing Tracked Entities](https://learn.microsoft.com/en-us/ef/core/change-tracking/entity-entries?source=recommendations).
 
 # Создание моделей
+###### Добавление сущности в модель
+<details><summary>Добавление модели</summary>
+
+По умолчанию все сущности, для которых определены в классе-контексте `DbSet<modelName>`, включаются в модель и сопоставляются с таблицами в базе данных.<br>
+Если включен `nullable`-контекст, то для избавления от предупреждения нужно инициализировать через `null!` или `Set<T>`
+```csharp
+public DbSet<User> Users { get; set; } = null!;
+```
+
+Кастомное добавление сущностей в модель:
+- Fluent API
+    - `Entity<T>()` - включает в модель сущность `T`
+        ```csharp
+        modelBuilder.Entity<User>()
+        ```
+</details>
+
+<details><summary>Исключение сущности из модели</summary>
+
+- Аннотации данных
+    - `[NotMapped]` - перед сущностью
+- Fluent API
+    - `Ignore<T>()` - гарантирует, что `T` не будет добавлена в модель
+        ```csharp
+        modelBuilder.Ignore<User>()
+        ```
+</details>
+
+###### Добавление свойств сущности в модель
+
+<details><summary>Добавление/исключение свойств сущностей из модели</summary>
+
+По умолчанию модель включает все свойства сущности, которые определены как:
+- публичные
+- открыты для записи и чтения
+- автосвойства
+
+Удаление свойств сущности из модели:
+- Аннотации данных
+    - `[NotMapped]` - перед свойством
+- Fluent API
+    - `Ignore(x => ...)`,
+        ```csharp
+        modelBuilder.Entity<User>().Ignore(u => u.Adress);
+        ```
+</details>
+
+###### Добавление полей сущности в модель
+<details><summary>Добавление полей сущности в модель</summary>
+
+По умолчанию EF добавляет в модель только свойства сущности, но не поля.
+
+Кастомное добавление полей сущности в модель:
+- Fluent API
+    - Property("field_name")
+        ```csharp
+        modelBuilder.Entity<User>()
+            .Property("Adress");
+        ```
+</details>
+
+<details><summary>Добавление свойств (не автосвойств) с ассоциированными полями</summary>
+
+Можно сделать только через Fluent API.
+
+- Fluent API
+    - `Property("prop_name").HasField("field_name")
+        ```csharp
+        modelBuilder.Entity<User>()
+            .Property("Adress")
+            .HasField("_Adress");
+        ```
+</details>
+
 ###### Переименования
 
 <details><summary>Переименование сущностей</summary>
